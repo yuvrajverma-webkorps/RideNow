@@ -1,0 +1,2 @@
+ALTER TABLE ride_status_history
+    MODIFY changed_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6);

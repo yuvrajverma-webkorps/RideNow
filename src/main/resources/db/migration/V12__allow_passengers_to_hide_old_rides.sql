@@ -1,0 +1,2 @@
+ALTER TABLE rides
+    ADD COLUMN hidden_from_passenger BOOLEAN NOT NULL DEFAULT FALSE;
