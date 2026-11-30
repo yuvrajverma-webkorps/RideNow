@@ -1,19 +1,16 @@
-
 package com.ridenow.user.service;
-
-import com.ridenow.user.entity.User;
-import com.ridenow.user.enums.AccountStatus;
-import com.ridenow.user.enums.UserRole;
-import com.ridenow.user.dto.PassengerRegistrationRequest;
-import com.ridenow.user.repository.UserRepository;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Service;
-
 
 import com.ridenow.security.JwtService;
 import com.ridenow.user.dto.LoginRequest;
 import com.ridenow.user.dto.LoginResponse;
+import com.ridenow.user.dto.PassengerRegistrationRequest;
+import com.ridenow.user.entity.User;
+import com.ridenow.user.enums.AccountStatus;
+import com.ridenow.user.enums.UserRole;
+import com.ridenow.user.repository.UserRepository;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.Optional;

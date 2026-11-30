@@ -1,23 +1,117 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f7f4"><meta name="description" content="RideNow — a clearer way to get where you are going.">
-  <title>RideNow — Move your way</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css">
-  <script src="/core.js" defer></script><script src="/home.js" defer></script>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta content="#f6f7f4" name="theme-color">
+    <meta content="RideNow — a clearer way to get where you are going." name="description">
+    <title>RideNow — Move your way</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+    <link href="/styles.css" rel="stylesheet">
+    <script defer src="/core.js"></script>
+    <script defer src="/home.js"></script>
 </head>
 <body class="home-page">
-  <header class="site-header"><a class="brand" href="/" aria-label="RideNow home"><span class="brand-icon">R</span>ride<span>now</span><b>.</b></a><nav class="header-links" aria-label="Main navigation"><a href="#services">Services</a><a href="#how">How it works</a></nav><div class="header-actions"><button class="button button-quiet" data-action="signin">Sign in</button><button class="button button-dark" data-action="register-passenger">Create account</button></div></header>
-  <main>
-    <section class="hero wrap"><div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> A ride for wherever life takes you</p><h1>Move through<br>your world.</h1><p class="hero-lede">Find a ride, meet your next passenger, or help keep the city moving. Choose your RideNow experience.</p><div class="hero-actions"><a class="button button-lime" href="/rider.html">Book a ride <span aria-hidden="true">↗</span></a><button class="button button-outline" data-action="register-driver">Drive with us</button></div><div class="hero-meta"><span>🌍 &nbsp;Explore a live world map</span><span>✦ &nbsp;Built around your journey</span></div></div><div class="hero-art" aria-label="RideNow journey illustration"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-map-card"><div class="mini-map"><span class="map-road road-a"></span><span class="map-road road-b"></span><span class="map-road road-c"></span><span class="map-park"></span><span class="mini-pin pin-one"></span><span class="mini-pin pin-two"></span><span class="mini-route"></span></div><div class="map-card-footer"><span class="mini-avatar">R</span><span><b>All set for the road</b><small>Your city is waiting</small></span><span class="card-arrow">↗</span></div></div><div class="float-chip chip-top"><span class="chip-icon">⌖</span><span><b>Door to door</b><small>Your route, your way</small></span></div><div class="float-chip chip-bottom"><span class="chip-icon chip-lime">✦</span><span><b>Good to go</b><small>Simple, all the way</small></span></div><span class="hero-spark spark-a">✳</span><span class="hero-spark spark-b">✦</span></div></section>
-    <section id="services" class="services-section"><div class="wrap"><div class="section-intro"><p class="eyebrow">THREE WAYS TO RIDE</p><h2>Choose your lane.</h2><p>One account for each role, with the tools you need right where you need them.</p></div><div class="service-grid">
-      <article class="service-card rider-card"><div class="service-icon">↗</div><p class="eyebrow">FOR PASSENGERS</p><h3>Get there, your way.</h3><p>Choose your pickup and destination on a global map. Compare ride choices, request a trip, and follow it through.</p><div class="service-actions"><a class="button button-dark" href="/rider.html">Open rider page</a><button class="text-link" data-action="register-passenger">Create rider account</button></div><span class="card-number">01</span></article>
-      <article class="service-card driver-card"><div class="service-icon">⌁</div><p class="eyebrow">FOR DRIVERS</p><h3>Take the wheel.</h3><p>Send your driver and vehicle details for review. Once approved, go online, get ride offers, and manage your trips.</p><div class="service-actions"><a class="button button-dark" href="/driver.html">Open driver page</a><button class="text-link" data-action="register-driver">Register driver + vehicle</button></div><span class="card-number">02</span></article>
-      <article class="service-card admin-card"><div class="service-icon">▦</div><p class="eyebrow">FOR OPERATIONS</p><h3>Keep things moving.</h3><p>Review driver applications and see account and trip records from a role-protected operations dashboard.</p><div class="service-actions"><a class="button button-dark" href="/admin.html">Open admin page</a><button class="text-link" data-action="signin">Admin sign in</button></div><span class="card-number">03</span></article>
-    </div></div></section>
-    <section id="how" class="how-section wrap"><div class="how-heading"><p class="eyebrow">MADE TO FEEL SIMPLE</p><h2>From here to there.</h2></div><div class="how-steps"><article><span>01</span><h3>Pick your destination</h3><p>Search an address or select a point on the map.</p></article><article><span>02</span><h3>Choose your ride</h3><p>See an estimate and select the ride category that fits.</p></article><article><span>03</span><h3>Follow the trip</h3><p>Track the ride status and driver location when available.</p></article></div></section>
-  </main>
-  <footer class="site-footer"><a class="brand" href="/" aria-label="RideNow home"><span class="brand-icon">R</span>ride<span>now</span><b>.</b></a><span>Move your way.</span><span>© RideNow</span></footer>
+<header class="site-header"><a aria-label="RideNow home" class="brand" href="/"><span
+        class="brand-icon">R</span>ride<span>now</span><b>.</b></a>
+    <nav aria-label="Main navigation" class="header-links"><a href="#services">Services</a><a href="#how">How it
+        works</a></nav>
+    <div class="header-actions">
+        <button class="button button-quiet" data-action="signin">Sign in</button>
+        <button class="button button-dark" data-action="register-passenger">Create account</button>
+    </div>
+</header>
+<main>
+    <section class="hero wrap">
+        <div class="hero-copy"><p class="eyebrow"><span class="status-dot"></span> A ride for wherever life takes you
+        </p>
+            <h1>Move through<br>your world.</h1>
+            <p class="hero-lede">Find a ride, meet your next passenger, or help keep the city moving. Choose your
+                RideNow experience.</p>
+            <div class="hero-actions"><a class="button button-lime" href="/rider.html">Book a ride <span
+                    aria-hidden="true">↗</span></a>
+                <button class="button button-outline" data-action="register-driver">Drive with us</button>
+            </div>
+            <div class="hero-meta">
+                <span>🌍 &nbsp;Explore a live world map</span><span>✦ &nbsp;Built around your journey</span></div>
+        </div>
+        <div aria-label="RideNow journey illustration" class="hero-art">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-map-card">
+                <div class="mini-map"><span class="map-road road-a"></span><span class="map-road road-b"></span><span
+                        class="map-road road-c"></span><span class="map-park"></span><span
+                        class="mini-pin pin-one"></span><span class="mini-pin pin-two"></span><span
+                        class="mini-route"></span></div>
+                <div class="map-card-footer"><span class="mini-avatar">R</span><span><b>All set for the road</b><small>Your city is waiting</small></span><span
+                        class="card-arrow">↗</span></div>
+            </div>
+            <div class="float-chip chip-top"><span class="chip-icon">⌖</span><span><b>Door to door</b><small>Your route, your way</small></span>
+            </div>
+            <div class="float-chip chip-bottom"><span class="chip-icon chip-lime">✦</span><span><b>Good to go</b><small>Simple, all the way</small></span>
+            </div>
+            <span class="hero-spark spark-a">✳</span><span class="hero-spark spark-b">✦</span></div>
+    </section>
+    <section class="services-section" id="services">
+        <div class="wrap">
+            <div class="section-intro"><p class="eyebrow">THREE WAYS TO RIDE</p>
+                <h2>Choose your lane.</h2>
+                <p>One account for each role, with the tools you need right where you need them.</p></div>
+            <div class="service-grid">
+                <article class="service-card rider-card">
+                    <div class="service-icon">↗</div>
+                    <p class="eyebrow">FOR PASSENGERS</p>
+                    <h3>Get there, your way.</h3>
+                    <p>Choose your pickup and destination on a global map. Compare ride choices, request a trip, and
+                        follow it through.</p>
+                    <div class="service-actions"><a class="button button-dark" href="/rider.html">Open rider page</a>
+                        <button class="text-link" data-action="register-passenger">Create rider account</button>
+                    </div>
+                    <span class="card-number">01</span></article>
+                <article class="service-card driver-card">
+                    <div class="service-icon">⌁</div>
+                    <p class="eyebrow">FOR DRIVERS</p>
+                    <h3>Take the wheel.</h3>
+                    <p>Send your driver and vehicle details for review. Once approved, go online, get ride offers, and
+                        manage your trips.</p>
+                    <div class="service-actions"><a class="button button-dark" href="/driver.html">Open driver page</a>
+                        <button class="text-link" data-action="register-driver">Register driver + vehicle</button>
+                    </div>
+                    <span class="card-number">02</span></article>
+                <article class="service-card admin-card">
+                    <div class="service-icon">▦</div>
+                    <p class="eyebrow">FOR OPERATIONS</p>
+                    <h3>Keep things moving.</h3>
+                    <p>Review driver applications and see account and trip records from a role-protected operations
+                        dashboard.</p>
+                    <div class="service-actions"><a class="button button-dark" href="/admin.html">Open admin page</a>
+                        <button class="text-link" data-action="signin">Admin sign in</button>
+                    </div>
+                    <span class="card-number">03</span></article>
+            </div>
+        </div>
+    </section>
+    <section class="how-section wrap" id="how">
+        <div class="how-heading"><p class="eyebrow">MADE TO FEEL SIMPLE</p>
+            <h2>From here to there.</h2></div>
+        <div class="how-steps">
+            <article><span>01</span>
+                <h3>Pick your destination</h3>
+                <p>Search an address or select a point on the map.</p></article>
+            <article><span>02</span>
+                <h3>Choose your ride</h3>
+                <p>See an estimate and select the ride category that fits.</p></article>
+            <article><span>03</span>
+                <h3>Follow the trip</h3>
+                <p>Track the ride status and driver location when available.</p></article>
+        </div>
+    </section>
+</main>
+<footer class="site-footer"><a aria-label="RideNow home" class="brand" href="/"><span
+        class="brand-icon">R</span>ride<span>now</span><b>.</b></a><span>Move your way.</span><span>© RideNow</span>
+</footer>
 </body>
 </html>

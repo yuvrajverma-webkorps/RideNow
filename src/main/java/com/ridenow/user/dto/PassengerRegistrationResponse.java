@@ -1,4 +1,3 @@
-
 package com.ridenow.user.dto;
 
 import com.ridenow.user.enums.UserRole;

@@ -1,16 +1,13 @@
-
 package com.ridenow.vehicle.entity;
 
 import com.ridenow.driver.entity.DriverProfile;
 import com.ridenow.vehicle.enums.VehicleCategory;
-
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
-
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
 
 @Entity
 @Table(name = "vehicles")
@@ -44,6 +41,9 @@ public class Vehicle {
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    public Vehicle() {
+    }
+
     @PrePersist
     public void generateId() {
         if (id == null) {
@@ -51,23 +51,59 @@ public class Vehicle {
         }
     }
 
-    public Vehicle() {}
+    public UUID getId() {
+        return id;
+    }
 
-    public UUID getId() { return id; }
-    public DriverProfile getDriver() { return driver; }
-    public String getMake() { return make; }
-    public String getModel() { return model; }
-    public String getColor() { return color; }
-    public String getLicensePlate() { return licensePlate; }
-    public VehicleCategory getVehicleCategory() { return vehicleCategory; }
-    public LocalDateTime getCreatedAt() { return createdAt; }
+    public DriverProfile getDriver() {
+        return driver;
+    }
 
-    public void setDriver(DriverProfile driver) { this.driver = driver; }
-    public void setMake(String make) { this.make = make; }
-    public void setModel(String model) { this.model = model; }
-    public void setColor(String color) { this.color = color; }
-    public void setLicensePlate(String licensePlate) { this.licensePlate = licensePlate; }
+    public void setDriver(DriverProfile driver) {
+        this.driver = driver;
+    }
+
+    public String getMake() {
+        return make;
+    }
+
+    public void setMake(String make) {
+        this.make = make;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
+    }
+
+    public String getLicensePlate() {
+        return licensePlate;
+    }
+
+    public void setLicensePlate(String licensePlate) {
+        this.licensePlate = licensePlate;
+    }
+
+    public VehicleCategory getVehicleCategory() {
+        return vehicleCategory;
+    }
+
     public void setVehicleCategory(VehicleCategory vehicleCategory) {
         this.vehicleCategory = vehicleCategory;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 }

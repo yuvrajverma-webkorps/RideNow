@@ -5,17 +5,15 @@ import com.ridenow.driver.enums.DriverAvailabilityStatus;
 import com.ridenow.driver.repository.DriverProfileRepository;
 import com.ridenow.matching.dto.NearbyDriverResponse;
 import com.ridenow.matching.dto.RideOfferResponse;
-import com.ridenow.ride.dto.RideResponseDTO;
 import com.ridenow.matching.entity.RideOffer;
 import com.ridenow.matching.enums.RideOfferStatus;
 import com.ridenow.matching.event.RideRematchRequestedEvent;
 import com.ridenow.matching.repository.RideOfferRepository;
+import com.ridenow.ride.dto.RideResponseDTO;
 import com.ridenow.ride.entity.Ride;
 import com.ridenow.ride.enums.RideStatus;
 import com.ridenow.ride.repository.RideRepository;
 import com.ridenow.ride.service.RideStatusHistoryService;
-import com.ridenow.user.enums.UserRole;
-
 import jakarta.persistence.EntityManager;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;

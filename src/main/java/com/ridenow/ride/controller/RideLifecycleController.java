@@ -1,4 +1,3 @@
-
 package com.ridenow.ride.controller;
 
 import com.ridenow.ride.dto.RideStatusHistoryResponse;

@@ -41,12 +41,12 @@ public class DriverProfileService {
 
         DriverVehicleProfileResponse vehicleResponse = vehicle == null ? null
                 : new DriverVehicleProfileResponse(
-                        vehicle.getMake(),
-                        vehicle.getModel(),
-                        vehicle.getColor(),
-                        vehicle.getLicensePlate(),
-                        vehicle.getVehicleCategory()
-                );
+                vehicle.getMake(),
+                vehicle.getModel(),
+                vehicle.getColor(),
+                vehicle.getLicensePlate(),
+                vehicle.getVehicleCategory()
+        );
 
         return new DriverProfileResponse(
                 driver.getId(),

@@ -1,4 +1,3 @@
-
 package com.ridenow.driver.dto;
 
 import com.ridenow.driver.enums.DriverVerificationStatus;
@@ -30,11 +29,26 @@ public class DriverRegistrationResponse {
         this.verificationStatus = verificationStatus;
     }
 
-    public UUID getUserId() { return userId; }
-    public UUID getDriverId() { return driverId; }
-    public UUID getVehicleId() { return vehicleId; }
-    public String getEmail() { return email; }
-    public String getFullName() { return fullName; }
+    public UUID getUserId() {
+        return userId;
+    }
+
+    public UUID getDriverId() {
+        return driverId;
+    }
+
+    public UUID getVehicleId() {
+        return vehicleId;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
     public DriverVerificationStatus getVerificationStatus() {
         return verificationStatus;
     }

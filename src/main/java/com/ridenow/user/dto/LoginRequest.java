@@ -1,4 +1,3 @@
-
 package com.ridenow.user.dto;
 
 import jakarta.validation.constraints.Email;

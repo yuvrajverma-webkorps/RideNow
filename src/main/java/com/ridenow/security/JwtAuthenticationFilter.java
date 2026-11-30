@@ -1,4 +1,3 @@
-
 package com.ridenow.security;
 
 import io.jsonwebtoken.Claims;
@@ -51,7 +50,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             HttpServletRequest request,
             HttpServletResponse response,
             FilterChain filterChain
-    ) throws ServletException, IOException {
+    )
+            throws ServletException, IOException {
 
         String authHeader = request.getHeader("Authorization");
 

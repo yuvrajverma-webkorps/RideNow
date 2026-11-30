@@ -1,17 +1,18 @@
 package com.ridenow.driver.repository;
 
 import com.ridenow.driver.entity.DriverProfile;
-import org.springframework.data.jpa.repository.JpaRepository;
-import java.util.List;
-import java.util.UUID;
 import com.ridenow.driver.enums.DriverAvailabilityStatus;
 import com.ridenow.driver.enums.DriverVerificationStatus;
-import java.util.Optional;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import jakarta.persistence.LockModeType;
-import org.springframework.data.jpa.repository.Lock;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
 
 public interface DriverProfileRepository
         extends JpaRepository<DriverProfile, UUID> {
@@ -42,11 +43,11 @@ public interface DriverProfileRepository
 
     @Modifying
     @Query("""
-    UPDATE DriverProfile d
-    SET d.availabilityStatus = :newStatus
-    WHERE d.id = :driverId
-      AND d.availabilityStatus = :currentStatus
-""")
+                UPDATE DriverProfile d
+                SET d.availabilityStatus = :newStatus
+                WHERE d.id = :driverId
+                  AND d.availabilityStatus = :currentStatus
+            """)
     int updateAvailabilityIfCurrent(
             @Param("driverId") UUID driverId,
             @Param("currentStatus") DriverAvailabilityStatus currentStatus,

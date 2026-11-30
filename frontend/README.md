@@ -1,100 +1,111 @@
-# RideNow Frontend
+# RideNow Website Guide
 
-RideNow now has separate pages for the three account types. It is still a lightweight browser app made with HTML, CSS, and JavaScript, but each role has its own dashboard and tools. No Node.js or npm build is needed.
+This folder contains the pages you open in your browser. The pages are made with HTML, CSS, and JavaScript. These are
+the basic languages used to build websites. You do not need Node.js or npm to run them.
 
-For startup steps, see [Run RideNow on Your Computer](../docs/LOCAL_DEVELOPMENT.md) and [Docker Setup](../docs/DOCKER_SETUP.md). For backend details, see [Backend Guide](../docs/backend/README.md).
+For the easiest setup, use [the local run guide](../docs/LOCAL_DEVELOPMENT.md). The complete API and backend rules are
+in the [backend guide](../docs/backend/README.md).
 
-## Pages
+## The pages
 
-| Page | Who it is for | Main tools |
-| --- | --- | --- |
-| `index.html` | Everyone | Choose passenger, driver, or operations; sign in; create passenger or driver account. |
-| `rider.html` | Passengers | Global map, address search, pickup/drop-off selection, road route, fare estimates, booking, driver location, trip history, trip status, nearby driver search, profile update, cancel ride. |
-| `driver.html` | Drivers | Driver approval guidance, online/offline controls, location sharing, incoming offers, accept/decline, active trip progress, directions, driver/vehicle information. |
-| `admin.html` | Administrators | API health, pending driver applications, approve/reject, paginated user list, paginated ride list, sign out. |
+| File          | Who uses it? | What can they do?                                                                     |
+|---------------|--------------|---------------------------------------------------------------------------------------|
+| `index.html`  | Everyone     | Sign in, make an account, or choose a role.                                           |
+| `rider.html`  | Passengers   | Pick places on the map, see a price estimate, request a ride, and follow the driver.  |
+| `driver.html` | Drivers      | Check approval, go online, share location, respond to ride offers, and update a trip. |
+| `admin.html`  | Admins       | Review driver applications and look at user and ride lists.                           |
 
-The browser sends users to the page that matches the role in their login token. Each dashboard also checks that role before loading account data.
+After sign in, RideNow opens the page for that account. The site checks that the signed-in person has the right role
+before showing its private data.
 
-## Sign in, registration, and profiles
+## What happens when someone uses RideNow?
 
-- Sign in uses `POST /api/v1/auth/login` and reads the response's `accessToken` field.
-- Passenger signup uses `POST /api/v1/passengers/register`. Passengers can view and update their name and phone using `GET` and `PATCH /api/v1/users/me`.
-- Driver signup collects the driver and vehicle details together and sends them to `POST /api/v1/drivers/register`. The application starts as pending and an admin must approve it before the driver can go online.
-- Admin accounts are created by the backend bootstrap settings. There is no public admin registration API.
-- Sign out clears the browser's saved token. The backend does not have a sign-out endpoint because its JWTs are stateless.
-- The driver page reads the driver's approval, availability, personal details, and registered vehicle from `GET /api/v1/drivers/me`. The backend does not yet provide an endpoint to edit those driver or vehicle details.
-
-The access token is stored in browser `localStorage` to match the current backend setup. A production release should review token storage and add stronger browser security controls.
-
-## Interactive map and route
-
-The passenger page uses Leaflet with OpenStreetMap tiles. The map opens to a world view and can be panned and zoomed. Passengers can choose which point to set, click the map, search an address, or use the browser's location permission. The selected points are shown as pickup and destination markers.
-
-When both points are selected, the page requests a driving route from OSRM and draws its road geometry. Route distance and time are sent to the RideNow fare endpoint for Economy, Premium, and XL estimates. The selected price and route details are shown before the passenger books.
-
-Current map services are configured in `rider.js`:
-
-- Map tiles: `tile.openstreetmap.org`, with visible OpenStreetMap attribution.
-- Address search: user-triggered OpenStreetMap Nominatim search. The page does not send autocomplete requests and waits between searches.
-- Driving route: the public OSRM demonstration server.
-
-These public services are useful for a development/demo app, but they have limits and no production service guarantee. OpenStreetMap's public tile servers are best-effort and require attribution and caching; see the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/). Nominatim has a strict one-request-per-second limit and forbids autocomplete on its public service; see the [geocoding policy](https://operations.osmfoundation.org/policies/nominatim/). Before serving real or high-volume traffic, choose a supported provider, buy a service plan, or host the map/geocoding/routing services yourself.
-
-Google Maps is another option. A normal Google Maps setup needs a Google Cloud project, a website-restricted API key, and billing enabled. Google also offers a limited demo key for prototypes, but it is not for production. No Google Maps key is currently configured. See [Google's Maps API key setup](https://developers.google.com/maps/documentation/javascript/get-api-key) and [usage and billing](https://developers.google.com/maps/documentation/javascript/usage-and-billing).
-
-Map tiles, address search, and route requests send map areas, searched addresses, or selected coordinates to those external services. The page tells users that providers are third parties. Do not enter confidential addresses into a development service.
-
-Browser location is available on secure sites (HTTPS) and on localhost during development. The EC2 demo needs HTTPS before passenger or driver location buttons can work in browsers that require a secure connection.
-
-## API connections
-
-The frontend uses the same-origin `/api/` proxy configured in `nginx.conf`. The browser does not need a separate API hostname.
-
-| API | Frontend use |
-| --- | --- |
-| `GET /api/v1/welcome`, `GET /actuator/health` | Admin service status. |
-| `POST /api/v1/auth/login` | All roles sign in. |
-| `POST /api/v1/passengers/register` | Passenger account creation. |
-| `POST /api/v1/drivers/register` | Driver and vehicle application. |
-| `GET /api/v1/users/me`, `PATCH /api/v1/users/me` | Passenger profile. |
-| `POST /api/v1/fares/estimate` | Fare for each available vehicle category. |
-| `POST /api/v1/rides`, `GET /api/v1/rides`, `GET /api/v1/rides/{id}` | Create, restore, and refresh passenger rides. |
-| `PATCH /api/v1/rides/{id}/cancel`, `GET /api/v1/rides/{id}/history`, `GET /api/v1/rides/{id}/driver-location` | Cancel, inspect trip changes, and follow the assigned driver. |
-| `GET /api/v1/matching/nearby`, `POST /api/v1/matching/rides/{id}/offers` | Passenger checks nearby supply and starts dispatch. |
-| `GET /api/v1/drivers/me` | Driver approval status, availability, profile, and registered vehicle. |
-| `PATCH /api/v1/drivers/availability`, `GET/PUT /api/v1/drivers/location` | Driver availability and location sharing. |
-| `GET /api/v1/matching/offers/pending`, `POST /api/v1/matching/offers/{id}/accept`, `POST /api/v1/matching/offers/{id}/reject` | Driver offer inbox and decisions. |
-| `GET /api/v1/drivers/rides/active`, `GET /api/v1/drivers/rides/{id}` | Driver active trip and assigned offer details. |
-| `PATCH /api/v1/drivers/rides/{id}/arriving`, `/start`, `/complete`, `/cancel` | Driver trip progress. |
-| `GET /api/v1/admin/drivers/pending`, `PATCH /api/v1/admin/drivers/{id}/verification` | Admin driver review. |
-| `GET /api/v1/admin/users`, `GET /api/v1/admin/rides` | Admin paginated account and ride lists. |
-| `/ws` (SockJS/STOMP) | Passenger trip status updates; five-second REST polling remains as fallback. |
-
-The frontend only exposes actions that the current backend supports. There is no separate vehicle-edit, admin-account creation, payment, rating, or support-ticket API yet.
-
-## Frontend files
-
-| File | Purpose |
-| --- | --- |
-| `index.html`, `home.js` | Role selection, public welcome page, signed-in shortcut. |
-| `rider.html`, `rider.js` | Passenger dashboard, map, routing, booking, profile, history, tracking. |
-| `driver.html`, `driver.js` | Driver dashboard, location, offers, trip progress. |
-| `admin.html`, `admin.js` | Admin service overview, verification queue, paginated lists. |
-| `core.js` | Shared API client, login/registration dialog, token/session, page guards, notifications, formatting. |
-| `styles.css` | Shared visual system, responsive layouts, and accessible focus states. |
-| `nginx.conf` | Serves all pages and proxies API, health, and WebSocket connections. |
-| `Dockerfile` | Packages the static pages and assets into the Nginx frontend image. |
-
-## Accessibility and responsive layout
-
-The pages use semantic headings, named navigation, labels on form fields, keyboard-focus styling, a real dialog for sign in/registration, live status messages, text labels alongside colored states, and reduced-motion preferences. Layouts adapt for narrow screens. The Leaflet map supports keyboard panning/zooming; address search is also available for choosing places without clicking the map.
-
-## Run the frontend
-
-From the project root, start the whole application with:
-
-```powershell
-docker compose up --build
+```mermaid
+flowchart TD
+  A[Passenger picks start and destination] --> B[Website finds route and asks for fare estimate]
+  B --> C[Passenger requests a ride]
+  C --> D[Backend looks for an approved driver nearby]
+  D --> E[Driver accepts the offer]
+  E --> F[Driver and passenger see trip updates]
+  F --> G[Driver completes or cancels the trip]
 ```
 
-Open <http://localhost:3000>. The frontend is served by Nginx in Docker and proxies REST and WebSocket requests to the API service. Serving the HTML files with a basic static server does not provide that proxy.
+The driver must first apply and be approved by an admin. A driver who is not approved cannot go online or share
+location.
+
+## Maps and locations
+
+The passenger page uses **Leaflet**, a JavaScript map library, with map pictures from OpenStreetMap. The map starts with
+a world view. A passenger can zoom, click a place, search for an address, or use the browser's location button. When
+both places are selected, RideNow asks a demo route service to draw a road route.
+
+The app currently uses:
+
+- OpenStreetMap for map pictures.
+- OpenStreetMap Nominatim for address searches.
+- OSRM's public demo server for road routes.
+
+These public services are good for practice and small demos. They may be slow or unavailable, and they do not promise
+service for a business. The map shows required OpenStreetMap credit. Before a public launch, choose a map provider or
+host these services yourself. The [OpenStreetMap map rules](https://operations.osmfoundation.org/policies/tiles/)
+and [address search rules](https://operations.osmfoundation.org/policies/nominatim/) explain their limits.
+
+Map searches and selected places are sent to those map providers. Browser location normally needs a secure website
+(HTTPS). It works on `localhost` during development.
+
+No Google Maps key is currently used. Google Maps can be added later; it needs a Google Cloud project, a
+website-restricted key, and billing. See
+Google's [key setup](https://developers.google.com/maps/documentation/javascript/get-api-key).
+
+## Sign in and account details
+
+- Sign in uses `POST /api/v1/auth/login`.
+- Passengers make an account with `POST /api/v1/passengers/register`.
+- Drivers apply with `POST /api/v1/drivers/register`, including their vehicle details.
+- An admin account is made through the backend's optional setup settings. There is no public admin signup.
+- Passengers can read or update their name and phone number with `/api/v1/users/me`.
+- Drivers can see their approval, profile, and vehicle details with `/api/v1/drivers/me`. The app does not yet have an
+  API to edit driver or vehicle details.
+- Sign out removes the saved login token from this browser. There is no server sign-out route.
+
+The browser saves the login token in `localStorage`. This is convenient for a learning project. A public release needs
+stronger browser security and HTTPS.
+
+## Backend routes used by the website
+
+The website uses a local web server called Nginx to pass API requests to the Java backend. The browser sends requests to
+the same address as the website.
+
+| What the website does                        | API routes                                                                                                                                                             |
+|----------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Show whether services are running            | `GET /api/v1/welcome`, `GET /actuator/health`                                                                                                                          |
+| Sign in or create accounts                   | `POST /api/v1/auth/login`, `POST /api/v1/passengers/register`, `POST /api/v1/drivers/register`                                                                         |
+| View passenger details                       | `GET` and `PATCH /api/v1/users/me`                                                                                                                                     |
+| Get a price estimate                         | `POST /api/v1/fares/estimate`                                                                                                                                          |
+| Book and view passenger rides                | `POST /api/v1/rides`, `GET /api/v1/rides`, `GET /api/v1/rides/{id}`                                                                                                    |
+| View or cancel a trip                        | `GET /api/v1/rides/{id}/history`, `PATCH /api/v1/rides/{id}/cancel`, `DELETE /api/v1/rides/{id}/history`                                                               |
+| Find a driver and follow the trip            | `GET /api/v1/matching/nearby`, `POST /api/v1/matching/rides/{id}/offers`, `GET /api/v1/rides/{id}/driver-location`                                                     |
+| View driver information and set availability | `GET /api/v1/drivers/me`, `PATCH /api/v1/drivers/availability`                                                                                                         |
+| Share the driver's location                  | `PUT` and `GET /api/v1/drivers/location`                                                                                                                               |
+| See and answer ride offers                   | `GET /api/v1/matching/offers/pending`, `POST /api/v1/matching/offers/{id}/accept`, `POST /api/v1/matching/offers/{id}/reject`, `GET /api/v1/matching/offers/{id}/ride` |
+| Show a driver's active ride and trip steps   | `GET /api/v1/drivers/rides/active`, `GET /api/v1/drivers/rides/{id}`, and `PATCH /api/v1/drivers/rides/{id}/arriving`, `/start`, `/complete`, or `/cancel`             |
+| Show or review driver applications           | `GET /api/v1/admin/drivers/pending`, `PATCH /api/v1/admin/drivers/{id}/verification`                                                                                   |
+| View admin lists                             | `GET /api/v1/admin/users`, `GET /api/v1/admin/rides`                                                                                                                   |
+| Receive live trip updates                    | `/ws` WebSocket connection; the website also checks the API regularly as a backup.                                                                                     |
+
+## Files in this folder
+
+| File                       | What it does                                                                 |
+|----------------------------|------------------------------------------------------------------------------|
+| `index.html`, `home.js`    | Home page, role choice, sign in, and account creation.                       |
+| `rider.html`, `rider.js`   | Passenger map, ride booking, profile, and trip details.                      |
+| `driver.html`, `driver.js` | Driver profile, location, offers, and trip steps.                            |
+| `admin.html`, `admin.js`   | Admin driver review and user/ride lists.                                     |
+| `core.js`                  | Shared sign-in, API requests, page checks, messages, and formatting.         |
+| `styles.css`               | Colors, page layout, phone-size layout, and keyboard focus.                  |
+| `nginx.conf`               | Serves the pages and connects browser API/WebSocket requests to the backend. |
+| `Dockerfile`               | Tells Docker how to package and serve the website.                           |
+
+The pages use labels for form fields, keyboard-friendly controls, visible focus, and layouts that adjust to small
+screens. RideNow is still under development. It does not include payments, ratings, customer support, or a production
+map service.

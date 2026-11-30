@@ -1,4 +1,3 @@
-
 package com.ridenow.ride.dto;
 
 import com.ridenow.ride.enums.RideStatus;

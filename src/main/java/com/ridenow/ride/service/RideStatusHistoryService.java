@@ -1,16 +1,16 @@
 package com.ridenow.ride.service;
 
+import com.ridenow.notification.dto.RideStatusUpdateMessage;
+import com.ridenow.notification.event.RideStatusChangedEvent;
 import com.ridenow.ride.entity.Ride;
 import com.ridenow.ride.entity.RideStatusHistory;
 import com.ridenow.ride.enums.RideStatus;
-import com.ridenow.notification.event.RideStatusChangedEvent;
-import com.ridenow.notification.dto.RideStatusUpdateMessage;
 import com.ridenow.ride.repository.RideRepository;
 import com.ridenow.ride.repository.RideStatusHistoryRepository;
 import com.ridenow.user.entity.User;
 import com.ridenow.user.repository.UserRepository;
-import org.springframework.http.HttpStatus;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -46,10 +46,10 @@ public class RideStatusHistoryService {
         User changedBy = changedById == null
                 ? null
                 : userRepository.findById(changedById)
-                        .orElseThrow(() -> new ResponseStatusException(
-                                HttpStatus.NOT_FOUND,
-                                "User not found"
-                        ));
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "User not found"
+                ));
 
         ride.setStatus(newStatus);
         Ride savedRide = rideRepository.save(ride);

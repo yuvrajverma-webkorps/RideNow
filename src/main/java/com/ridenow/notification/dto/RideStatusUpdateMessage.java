@@ -27,10 +27,27 @@ public class RideStatusUpdateMessage {
         this.changedAt = changedAt;
     }
 
-    public String getType() { return type; }
-    public UUID getRideId() { return rideId; }
-    public RideStatus getPreviousStatus() { return previousStatus; }
-    public RideStatus getNewStatus() { return newStatus; }
-    public UUID getChangedBy() { return changedBy; }
-    public Instant getChangedAt() { return changedAt; }
+    public String getType() {
+        return type;
+    }
+
+    public UUID getRideId() {
+        return rideId;
+    }
+
+    public RideStatus getPreviousStatus() {
+        return previousStatus;
+    }
+
+    public RideStatus getNewStatus() {
+        return newStatus;
+    }
+
+    public UUID getChangedBy() {
+        return changedBy;
+    }
+
+    public Instant getChangedAt() {
+        return changedAt;
+    }
 }

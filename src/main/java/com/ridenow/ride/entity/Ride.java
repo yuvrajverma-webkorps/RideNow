@@ -1,13 +1,10 @@
-
 package com.ridenow.ride.entity;
 
 import com.ridenow.driver.entity.DriverProfile;
+import com.ridenow.ride.enums.RideStatus;
 import com.ridenow.user.entity.User;
 import com.ridenow.vehicle.enums.VehicleCategory;
-import com.ridenow.ride.enums.RideStatus;
-
 import jakarta.persistence.*;
-
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -79,6 +76,9 @@ public class Ride {
     @Column(name = "updated_at", insertable = false, updatable = false)
     private LocalDateTime updatedAt;
 
+    public Ride() {
+    }
+
     @PrePersist
     public void generateId() {
         if (id == null) {
@@ -86,56 +86,141 @@ public class Ride {
         }
     }
 
-    public Ride() {}
-
     // Getters and setters
 
-    public UUID getId() { return id; }
-    public void setId(UUID id) { this.id = id; }
+    public UUID getId() {
+        return id;
+    }
 
-    public User getPassenger() { return passenger; }
-    public void setPassenger(User passenger) { this.passenger = passenger; }
+    public void setId(UUID id) {
+        this.id = id;
+    }
 
-    public DriverProfile getDriver() { return driver; }
-    public void setDriver(DriverProfile driver) { this.driver = driver; }
+    public User getPassenger() {
+        return passenger;
+    }
 
-    public VehicleCategory getVehicleCategory() { return vehicleCategory; }
-    public void setVehicleCategory(VehicleCategory vehicleCategory) { this.vehicleCategory = vehicleCategory; }
+    public void setPassenger(User passenger) {
+        this.passenger = passenger;
+    }
 
-    public String getPickupAddress() { return pickupAddress; }
-    public void setPickupAddress(String pickupAddress) { this.pickupAddress = pickupAddress; }
+    public DriverProfile getDriver() {
+        return driver;
+    }
 
-    public BigDecimal getPickupLatitude() { return pickupLatitude; }
-    public void setPickupLatitude(BigDecimal pickupLatitude) { this.pickupLatitude = pickupLatitude; }
+    public void setDriver(DriverProfile driver) {
+        this.driver = driver;
+    }
 
-    public BigDecimal getPickupLongitude() { return pickupLongitude; }
-    public void setPickupLongitude(BigDecimal pickupLongitude) { this.pickupLongitude = pickupLongitude; }
+    public VehicleCategory getVehicleCategory() {
+        return vehicleCategory;
+    }
 
-    public String getDestinationAddress() { return destinationAddress; }
-    public void setDestinationAddress(String destinationAddress) { this.destinationAddress = destinationAddress; }
+    public void setVehicleCategory(VehicleCategory vehicleCategory) {
+        this.vehicleCategory = vehicleCategory;
+    }
 
-    public BigDecimal getDestinationLatitude() { return destinationLatitude; }
-    public void setDestinationLatitude(BigDecimal destinationLatitude) { this.destinationLatitude = destinationLatitude; }
+    public String getPickupAddress() {
+        return pickupAddress;
+    }
 
-    public BigDecimal getDestinationLongitude() { return destinationLongitude; }
-    public void setDestinationLongitude(BigDecimal destinationLongitude) { this.destinationLongitude = destinationLongitude; }
+    public void setPickupAddress(String pickupAddress) {
+        this.pickupAddress = pickupAddress;
+    }
 
-    public BigDecimal getEstimatedDistanceKm() { return estimatedDistanceKm; }
-    public void setEstimatedDistanceKm(BigDecimal estimatedDistanceKm) { this.estimatedDistanceKm = estimatedDistanceKm; }
+    public BigDecimal getPickupLatitude() {
+        return pickupLatitude;
+    }
 
-    public Integer getEstimatedDurationMinutes() { return estimatedDurationMinutes; }
-    public void setEstimatedDurationMinutes(Integer estimatedDurationMinutes) { this.estimatedDurationMinutes = estimatedDurationMinutes; }
+    public void setPickupLatitude(BigDecimal pickupLatitude) {
+        this.pickupLatitude = pickupLatitude;
+    }
 
-    public BigDecimal getEstimatedFare() { return estimatedFare; }
-    public void setEstimatedFare(BigDecimal estimatedFare) { this.estimatedFare = estimatedFare; }
-    public String getIdempotencyKey() { return idempotencyKey; }
-    public void setIdempotencyKey(String idempotencyKey) { this.idempotencyKey = idempotencyKey; }
-    public boolean isHiddenFromPassenger() { return hiddenFromPassenger; }
-    public void setHiddenFromPassenger(boolean hiddenFromPassenger) { this.hiddenFromPassenger = hiddenFromPassenger; }
+    public BigDecimal getPickupLongitude() {
+        return pickupLongitude;
+    }
 
-    public RideStatus getStatus() { return status; }
-    public void setStatus(RideStatus status) { this.status = status; }
+    public void setPickupLongitude(BigDecimal pickupLongitude) {
+        this.pickupLongitude = pickupLongitude;
+    }
 
-    public LocalDateTime getCreatedAt() { return createdAt; }
-    public LocalDateTime getUpdatedAt() { return updatedAt; }
+    public String getDestinationAddress() {
+        return destinationAddress;
+    }
+
+    public void setDestinationAddress(String destinationAddress) {
+        this.destinationAddress = destinationAddress;
+    }
+
+    public BigDecimal getDestinationLatitude() {
+        return destinationLatitude;
+    }
+
+    public void setDestinationLatitude(BigDecimal destinationLatitude) {
+        this.destinationLatitude = destinationLatitude;
+    }
+
+    public BigDecimal getDestinationLongitude() {
+        return destinationLongitude;
+    }
+
+    public void setDestinationLongitude(BigDecimal destinationLongitude) {
+        this.destinationLongitude = destinationLongitude;
+    }
+
+    public BigDecimal getEstimatedDistanceKm() {
+        return estimatedDistanceKm;
+    }
+
+    public void setEstimatedDistanceKm(BigDecimal estimatedDistanceKm) {
+        this.estimatedDistanceKm = estimatedDistanceKm;
+    }
+
+    public Integer getEstimatedDurationMinutes() {
+        return estimatedDurationMinutes;
+    }
+
+    public void setEstimatedDurationMinutes(Integer estimatedDurationMinutes) {
+        this.estimatedDurationMinutes = estimatedDurationMinutes;
+    }
+
+    public BigDecimal getEstimatedFare() {
+        return estimatedFare;
+    }
+
+    public void setEstimatedFare(BigDecimal estimatedFare) {
+        this.estimatedFare = estimatedFare;
+    }
+
+    public String getIdempotencyKey() {
+        return idempotencyKey;
+    }
+
+    public void setIdempotencyKey(String idempotencyKey) {
+        this.idempotencyKey = idempotencyKey;
+    }
+
+    public boolean isHiddenFromPassenger() {
+        return hiddenFromPassenger;
+    }
+
+    public void setHiddenFromPassenger(boolean hiddenFromPassenger) {
+        this.hiddenFromPassenger = hiddenFromPassenger;
+    }
+
+    public RideStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(RideStatus status) {
+        this.status = status;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
 }

@@ -1,8 +1,8 @@
 package com.ridenow.ride.service;
 
-import com.ridenow.fare.service.FareCalculationService;
 import com.ridenow.driver.entity.DriverProfile;
 import com.ridenow.driver.repository.DriverProfileRepository;
+import com.ridenow.fare.service.FareCalculationService;
 import com.ridenow.ride.dto.RideRequestDTO;
 import com.ridenow.ride.dto.RideResponseDTO;
 import com.ridenow.ride.entity.Ride;
@@ -12,19 +12,18 @@ import com.ridenow.user.entity.User;
 import com.ridenow.user.enums.AccountStatus;
 import com.ridenow.user.enums.UserRole;
 import com.ridenow.user.repository.UserRepository;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
-import org.springframework.web.server.ResponseStatusException;
 import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
-import java.util.UUID;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class RideService {
@@ -173,6 +172,7 @@ public class RideService {
 
         return response;
     }
+
     @Transactional(readOnly = true)
     public RideResponseDTO getRideById(UUID passengerId, UUID rideId) {
 

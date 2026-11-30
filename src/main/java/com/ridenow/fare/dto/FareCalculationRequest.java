@@ -1,4 +1,3 @@
-
 package com.ridenow.fare.dto;
 
 import jakarta.validation.constraints.DecimalMin;

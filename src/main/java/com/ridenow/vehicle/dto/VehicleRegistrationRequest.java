@@ -1,4 +1,3 @@
-
 package com.ridenow.vehicle.dto;
 
 import com.ridenow.vehicle.enums.VehicleCategory;
@@ -22,18 +21,42 @@ public class VehicleRegistrationRequest {
     @NotNull(message = "Vehicle category is required")
     private VehicleCategory vehicleCategory;
 
-    public String getMake() { return make; }
-    public String getModel() { return model; }
-    public String getColor() { return color; }
-    public String getLicensePlate() { return licensePlate; }
-    public VehicleCategory getVehicleCategory() { return vehicleCategory; }
+    public String getMake() {
+        return make;
+    }
 
-    public void setMake(String make) { this.make = make; }
-    public void setModel(String model) { this.model = model; }
-    public void setColor(String color) { this.color = color; }
+    public void setMake(String make) {
+        this.make = make;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public void setModel(String model) {
+        this.model = model;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    public void setColor(String color) {
+        this.color = color;
+    }
+
+    public String getLicensePlate() {
+        return licensePlate;
+    }
+
     public void setLicensePlate(String licensePlate) {
         this.licensePlate = licensePlate;
     }
+
+    public VehicleCategory getVehicleCategory() {
+        return vehicleCategory;
+    }
+
     public void setVehicleCategory(VehicleCategory vehicleCategory) {
         this.vehicleCategory = vehicleCategory;
     }

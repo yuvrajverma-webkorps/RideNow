@@ -1,4 +1,3 @@
-
 package com.ridenow.ride.enums;
 
 public enum RideStatus {

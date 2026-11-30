@@ -1,4 +1,3 @@
-
 package com.ridenow.common.exception;
 
 import org.springframework.http.HttpStatus;

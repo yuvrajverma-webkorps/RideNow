@@ -26,10 +26,27 @@ public class RideLocationUpdateMessage {
         this.updatedAt = updatedAt;
     }
 
-    public String getType() { return type; }
-    public UUID getRideId() { return rideId; }
-    public UUID getDriverId() { return driverId; }
-    public BigDecimal getLatitude() { return latitude; }
-    public BigDecimal getLongitude() { return longitude; }
-    public Instant getUpdatedAt() { return updatedAt; }
+    public String getType() {
+        return type;
+    }
+
+    public UUID getRideId() {
+        return rideId;
+    }
+
+    public UUID getDriverId() {
+        return driverId;
+    }
+
+    public BigDecimal getLatitude() {
+        return latitude;
+    }
+
+    public BigDecimal getLongitude() {
+        return longitude;
+    }
+
+    public Instant getUpdatedAt() {
+        return updatedAt;
+    }
 }

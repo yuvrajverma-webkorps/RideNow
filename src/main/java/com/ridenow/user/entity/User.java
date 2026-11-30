@@ -1,4 +1,3 @@
-
 package com.ridenow.user.entity;
 
 import com.ridenow.user.enums.AccountStatus;
@@ -42,14 +41,14 @@ public class User {
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
 
+    public User() {
+    }
+
     @PrePersist
     public void generateId() {
         if (id == null) {
             id = UUID.randomUUID();
         }
-    }
-
-    public User() {
     }
 
     // Getters and setters
@@ -62,13 +61,24 @@ public class User {
         return email;
     }
 
-    public String getFullName() { return fullName; }
-    public void setFullName(String fullName) { this.fullName = fullName; }
-    public String getPhoneNumber() { return phoneNumber; }
-    public void setPhoneNumber(String phoneNumber) { this.phoneNumber = phoneNumber; }
-
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 
     public String getPasswordHash() {

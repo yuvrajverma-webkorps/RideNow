@@ -1,4 +1,3 @@
-
 package com.ridenow.security;
 
 import io.jsonwebtoken.Claims;

@@ -1,4 +1,3 @@
-
 package com.ridenow.fare.config;
 
 import org.springframework.context.annotation.Configuration;

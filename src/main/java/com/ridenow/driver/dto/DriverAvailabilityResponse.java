@@ -1,6 +1,7 @@
 package com.ridenow.driver.dto;
 
 import com.ridenow.driver.enums.DriverAvailabilityStatus;
+
 import java.util.UUID;
 
 public class DriverAvailabilityResponse {

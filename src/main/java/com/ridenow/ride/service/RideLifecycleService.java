@@ -1,4 +1,3 @@
-
 package com.ridenow.ride.service;
 
 import com.ridenow.driver.entity.DriverProfile;

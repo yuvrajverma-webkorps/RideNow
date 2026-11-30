@@ -1,17 +1,14 @@
-
 package com.ridenow.driver.entity;
 
-import com.ridenow.user.entity.User;
+import com.ridenow.driver.enums.DriverAvailabilityStatus;
 import com.ridenow.driver.enums.DriverVerificationStatus;
-
+import com.ridenow.user.entity.User;
 import jakarta.persistence.*;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
-
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.type.SqlTypes;
-import com.ridenow.driver.enums.DriverAvailabilityStatus;
 
 @Entity
 @Table(name = "driver_profiles")
@@ -48,6 +45,9 @@ public class DriverProfile {
     private DriverAvailabilityStatus availabilityStatus =
             DriverAvailabilityStatus.OFFLINE;
 
+    public DriverProfile() {
+    }
+
     @PrePersist
     public void generateId() {
         if (id == null) {
@@ -55,24 +55,52 @@ public class DriverProfile {
         }
     }
 
-    public DriverProfile() {}
+    public UUID getId() {
+        return id;
+    }
 
-    public UUID getId() { return id; }
-    public User getUser() { return user; }
-    public String getFullName() { return fullName; }
-    public String getPhoneNumber() { return phoneNumber; }
-    public String getLicenseNumber() { return licenseNumber; }
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public void setPhoneNumber(String phoneNumber) {
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getLicenseNumber() {
+        return licenseNumber;
+    }
+
+    public void setLicenseNumber(String licenseNumber) {
+        this.licenseNumber = licenseNumber;
+    }
+
     public DriverVerificationStatus getVerificationStatus() {
         return verificationStatus;
     }
-    public LocalDateTime getCreatedAt() { return createdAt; }
 
-    public void setUser(User user) { this.user = user; }
-    public void setFullName(String fullName) { this.fullName = fullName; }
-    public void setPhoneNumber(String phoneNumber) { this.phoneNumber = phoneNumber; }
-    public void setLicenseNumber(String licenseNumber) { this.licenseNumber = licenseNumber; }
     public void setVerificationStatus(DriverVerificationStatus status) {
         this.verificationStatus = status;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
     }
 
     public DriverAvailabilityStatus getAvailabilityStatus() {

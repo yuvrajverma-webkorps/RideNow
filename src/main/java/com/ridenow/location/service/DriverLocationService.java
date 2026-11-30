@@ -1,20 +1,19 @@
 package com.ridenow.location.service;
 
 import com.ridenow.driver.entity.DriverProfile;
-import com.ridenow.driver.repository.DriverProfileRepository;
 import com.ridenow.driver.enums.DriverAvailabilityStatus;
 import com.ridenow.driver.enums.DriverVerificationStatus;
+import com.ridenow.driver.repository.DriverProfileRepository;
 import com.ridenow.location.dto.DriverLocationResponse;
 import com.ridenow.location.dto.DriverLocationUpdateRequest;
 import com.ridenow.notification.dto.RideLocationUpdateMessage;
 import com.ridenow.ride.entity.Ride;
 import com.ridenow.ride.enums.RideStatus;
 import com.ridenow.ride.repository.RideRepository;
-
-import org.springframework.messaging.simp.SimpMessagingTemplate;
-import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.geo.Point;
+import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.http.HttpStatus;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -22,8 +21,8 @@ import org.springframework.web.server.ResponseStatusException;
 import java.math.BigDecimal;
 import java.time.Duration;
 import java.time.Instant;
-import java.util.List;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.UUID;
 
 @Service

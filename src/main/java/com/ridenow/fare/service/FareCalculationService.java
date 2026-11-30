@@ -1,4 +1,3 @@
-
 package com.ridenow.fare.service;
 
 import com.ridenow.fare.config.FareConfig;

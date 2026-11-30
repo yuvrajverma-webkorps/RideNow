@@ -1,9 +1,8 @@
 package com.ridenow.matching.controller;
 
 import com.ridenow.matching.dto.RideOfferResponse;
-import com.ridenow.ride.dto.RideResponseDTO;
 import com.ridenow.matching.service.RideMatchingService;
-
+import com.ridenow.ride.dto.RideResponseDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;

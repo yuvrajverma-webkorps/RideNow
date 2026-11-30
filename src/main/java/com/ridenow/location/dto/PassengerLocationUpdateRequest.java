@@ -18,8 +18,19 @@ public class PassengerLocationUpdateRequest {
     @DecimalMax("180.0")
     private BigDecimal longitude;
 
-    public BigDecimal getLatitude() { return latitude; }
-    public BigDecimal getLongitude() { return longitude; }
-    public void setLatitude(BigDecimal latitude) { this.latitude = latitude; }
-    public void setLongitude(BigDecimal longitude) { this.longitude = longitude; }
+    public BigDecimal getLatitude() {
+        return latitude;
+    }
+
+    public void setLatitude(BigDecimal latitude) {
+        this.latitude = latitude;
+    }
+
+    public BigDecimal getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(BigDecimal longitude) {
+        this.longitude = longitude;
+    }
 }

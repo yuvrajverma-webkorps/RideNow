@@ -1,4 +1,3 @@
-
 package com.ridenow.driver.service;
 
 import com.ridenow.driver.dto.DriverAvailabilityResponse;

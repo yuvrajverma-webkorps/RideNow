@@ -1,17 +1,18 @@
 package com.ridenow.ride.repository;
 
 import com.ridenow.ride.entity.Ride;
+import com.ridenow.ride.enums.RideStatus;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
-import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+
+import java.util.Collection;
 import java.util.Optional;
 import java.util.UUID;
-import java.util.Collection;
-import com.ridenow.ride.enums.RideStatus;
 
 public interface RideRepository extends JpaRepository<Ride, UUID> {
 

@@ -1,17 +1,19 @@
 # Run RideNow on Your Computer
 
-This guide shows how to start RideNow on your own computer. The easiest way is Docker Compose. A second option is to run the Java backend directly while developing it.
+This guide shows how to start RideNow on your own computer. The easiest way is Docker Compose. A second option is to run
+the Java backend directly while developing it.
 
-For Docker details, see [Docker Setup](DOCKER_SETUP.md). For running the app on AWS, see [EC2 Deployment](EC2_DEPLOYMENT.md).
+For Docker details, see [Docker Setup](DOCKER_SETUP.md). For running the app on AWS,
+see [EC2 Deployment](EC2_DEPLOYMENT.md).
 
 ## What starts
 
 ```mermaid
 flowchart LR
-  Browser[Browser :3000] --> Web[Nginx frontend]
-  Web -->|/api and /ws| API[Spring Boot API]
-  API --> MySQL[(MySQL)]
-  API --> Redis[(Redis)]
+    Browser[Browser :3000] --> Web[Nginx frontend]
+    Web -->|/api and /ws| API[Spring Boot API]
+    API --> MySQL[(MySQL)]
+    API --> Redis[(Redis)]
 ```
 
 The WebSocket connection is part of the API. It does not need a separate program or command.
@@ -43,7 +45,8 @@ Wait for the services to start, then open:
 - RideNow: <http://localhost:3000>
 - API check: <http://localhost:8083/actuator/health>
 
-The example `.env` values are only for your own computer. Do not use them on a public server. Keep `.env` private and do not upload it to GitHub.
+The example `.env` values are only for your own computer. Do not use them on a public server. Keep `.env` private and do
+not upload it to GitHub.
 
 ### Common commands
 
@@ -64,11 +67,13 @@ docker compose logs -f api
 docker compose down
 ```
 
-Your database is kept when you stop the app. To delete all saved local database and Redis data, run `docker compose down -v`. This cannot be undone.
+Your database is kept when you stop the app. To delete all saved local database and Redis data, run
+`docker compose down -v`. This cannot be undone.
 
 ## Option 2: Run the Java backend directly
 
-Use this option when you are working on the Java backend. You need Java 21 and Maven 3.9 or newer. You can still use Docker for MySQL and Redis.
+Use this option when you are working on the Java backend. You need Java 21 and Maven 3.9 or newer. You can still use
+Docker for MySQL and Redis.
 
 First start the database and Redis:
 
@@ -89,21 +94,24 @@ $env:JWT_SECRET = "cmlkZW5vdy1sb2NhbC1kZXYtb25seS1qd3Qtc2VjcmV0LWtleS0zMi1ieXRlc
 mvn spring-boot:run
 ```
 
-The API is now at <http://localhost:8082>. Press `Ctrl+C` to stop it. The database and Redis containers can be stopped with `docker compose down`.
+The API is now at <http://localhost:8082>. Press `Ctrl+C` to stop it. The database and Redis containers can be stopped
+with `docker compose down`.
 
-The frontend is set up to run behind the Nginx proxy in Docker Compose. If you run the API directly, the frontend needs a local web proxy that sends `/api/` and `/ws` requests to the API. Opening `frontend/index.html` directly or using a basic file server will not connect the frontend to the API.
+The frontend is set up to run behind the Nginx proxy in Docker Compose. If you run the API directly, the frontend needs
+a local web proxy that sends `/api/` and `/ws` requests to the API. Opening `frontend/index.html` directly or using a
+basic file server will not connect the frontend to the API.
 
 For macOS or Linux, use `export NAME=value` instead of `$env:NAME = "value"`.
 
 ## Where each part listens
 
-| Part | Address on your computer |
-| --- | --- |
-| Frontend | `http://localhost:3000` |
-| API in Docker | `http://localhost:8083` |
-| API when run with Maven | `http://localhost:8082` |
-| MySQL | `localhost:3308` |
-| Redis | `localhost:6379` |
+| Part                    | Address on your computer |
+|-------------------------|--------------------------|
+| Frontend                | `http://localhost:3000`  |
+| API in Docker           | `http://localhost:8083`  |
+| API when run with Maven | `http://localhost:8082`  |
+| MySQL                   | `localhost:3308`         |
+| Redis                   | `localhost:6379`         |
 
 ## If something does not start
 

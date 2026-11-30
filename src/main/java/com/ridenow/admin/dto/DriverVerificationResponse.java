@@ -35,12 +35,35 @@ public class DriverVerificationResponse {
         this.createdAt = createdAt;
     }
 
-    public UUID getDriverId() { return driverId; }
-    public UUID getUserId() { return userId; }
-    public String getFullName() { return fullName; }
-    public String getEmail() { return email; }
-    public String getPhoneNumber() { return phoneNumber; }
-    public String getLicenseNumber() { return licenseNumber; }
-    public DriverVerificationStatus getVerificationStatus() { return verificationStatus; }
-    public LocalDateTime getCreatedAt() { return createdAt; }
+    public UUID getDriverId() {
+        return driverId;
+    }
+
+    public UUID getUserId() {
+        return userId;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public String getLicenseNumber() {
+        return licenseNumber;
+    }
+
+    public DriverVerificationStatus getVerificationStatus() {
+        return verificationStatus;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
 }

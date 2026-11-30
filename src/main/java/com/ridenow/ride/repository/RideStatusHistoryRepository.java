@@ -1,4 +1,3 @@
-
 package com.ridenow.ride.repository;
 
 import com.ridenow.ride.entity.RideStatusHistory;
