@@ -34,6 +34,7 @@ services:
       retries: 10
 
   api:
+    image: ${RIDENOW_API_IMAGE:-ridenow-api:local}
     build:
       context: .
       dockerfile: Dockerfile
@@ -58,6 +59,7 @@ services:
       - "${API_PUBLISHED_PORT:-8083}:8082"
 
   frontend:
+    image: ${RIDENOW_FRONTEND_IMAGE:-ridenow-frontend:local}
     build:
       context: ./frontend
       dockerfile: Dockerfile

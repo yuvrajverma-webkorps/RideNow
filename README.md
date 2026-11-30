@@ -48,6 +48,7 @@ deletes saved database and Redis data.
 - [Run it on your computer](docs/LOCAL_DEVELOPMENT.md): startup steps and common problems.
 - [Run it with Docker](docs/DOCKER_SETUP.md): what Docker starts and useful commands.
 - [Try it on an AWS EC2 server](docs/EC2_DEPLOYMENT.md): beginner steps for a demo server.
+- [Run the Jenkins pipeline](docs/JENKINS_SETUP.md): configure tests, image publishing, and optional deployment.
 - [Website guide](frontend/README.md): pages, maps, and how the website talks to the backend.
 - [Backend guide](docs/backend/README.md): database, ride rules, API routes, and Java code layout.
 
