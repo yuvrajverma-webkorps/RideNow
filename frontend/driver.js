@@ -21,6 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
         passengerMarker: null
     };
 
+    const locationHelp = $('#location-permission-help');
+    if (locationHelp) locationHelp.textContent = R.locationPermissionHelp();
+
     function initTripMap() {
         if (state.map) return;
         if (!window.L) {
@@ -156,17 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function currentPosition() {
-        return new Promise((resolve, reject) => {
-            if (!navigator.geolocation) {
-                reject(new Error('This browser does not support location sharing.'));
-                return;
-            }
-            navigator.geolocation.getCurrentPosition(resolve, () => reject(new Error('Allow location access in your browser to go online.')), {
-                enableHighAccuracy: true,
-                timeout: 15000,
-                maximumAge: 5000
-            });
-        });
+        return R.getCurrentPosition();
     }
 
     async function sendLocation(position, quiet = false) {
@@ -210,6 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }).catch(() => {
             });
             setAvailabilityView('OFFLINE');
+            if (locationHelp && !availabilityUpdated) locationHelp.textContent = error.message;
             if (error.status === 403 || /approved|verification/i.test(error.message)) {
                 $('#verification-title').textContent = 'Approval needed before going online';
                 $('#verification-copy').textContent = 'RideNow operations must approve your driver application first. Ask an administrator to review it, then use Refresh status.';
@@ -248,13 +242,19 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(position => sendLocation(position, true))
             .catch(error => {
                 if (!state.locationWarningShown) {
-                    R.toast(error.message || 'Allow location access to receive ride requests.', true);
+                    const message = R.locationErrorMessage(error);
+                    if (locationHelp) locationHelp.textContent = message;
+                    R.toast(message, true);
                     state.locationWarningShown = true;
                 }
             });
         if (state.watchId == null) {
             state.watchId = navigator.geolocation.watchPosition(position => sendLocation(position, true).catch(() => {
-            }), () => R.toast('Location sharing stopped. Check browser permissions.', true), {
+            }), error => {
+                const message = R.locationErrorMessage(error);
+                if (locationHelp) locationHelp.textContent = message;
+                R.toast(message, true);
+            }, {
                 enableHighAccuracy: true,
                 maximumAge: 5000,
                 timeout: 15000
@@ -266,7 +266,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     await sendLocation(await currentPosition(), true);
                 } catch (error) {
                     if (!state.locationWarningShown) {
-                        R.toast(error.message || 'Allow location access to stay available for ride requests.', true);
+                        const message = error.message || R.locationErrorMessage(error);
+                        if (locationHelp) locationHelp.textContent = message;
+                        R.toast(message, true);
                         state.locationWarningShown = true;
                     }
                 }
@@ -285,8 +287,10 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
             const position = await currentPosition();
             await sendLocation(position);
+            if (locationHelp) locationHelp.textContent = 'Location permission is working. RideNow will update your location while you are online.';
             R.toast('Your current location was shared.');
         } catch (error) {
+            if (locationHelp) locationHelp.textContent = error.message;
             R.toast(error.message, true);
         }
     }

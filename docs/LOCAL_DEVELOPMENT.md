@@ -45,6 +45,8 @@ Wait for the services to start, then open:
 - RideNow: <http://localhost:3000>
 - API check: <http://localhost:8083/actuator/health>
 
+The browser asks for location only after someone chooses **Use my location**, **Go online**, or another location button. Opening RideNow on this same computer at `localhost` allows the browser prompt. If you open it from a phone or another computer using `http://<computer-ip>:3000`, browsers block location access because that address is not HTTPS. To use location from other devices, serve RideNow from an HTTPS address with a certificate trusted by those devices. The app cannot grant this permission on the user's behalf.
+
 The example `.env` values are only for your own computer. Do not use them on a public server. Keep `.env` private and do
 not upload it to GitHub.
 

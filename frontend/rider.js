@@ -3,6 +3,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!R.requireRole('PASSENGER')) return;
     const $ = (selector, root = document) => root.querySelector(selector);
     const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+    const locationHelp = $('#location-permission-help');
+    if (locationHelp) locationHelp.textContent = R.locationPermissionHelp();
     const state = {
         map: null,
         mode: 'pickup',
@@ -299,17 +301,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     function getCurrentPosition() {
-        return new Promise((resolve, reject) => {
-            if (!navigator.geolocation) {
-                reject(new Error('This browser does not support location sharing.'));
-                return;
-            }
-            navigator.geolocation.getCurrentPosition(resolve, () => reject(new Error('Allow location access in your browser to share your live position.')), {
-                enableHighAccuracy: true,
-                timeout: 15000,
-                maximumAge: 5000
-            });
-        });
+        return R.getCurrentPosition();
     }
 
     async function sendPassengerLocation(position, force = false) {
@@ -329,12 +321,18 @@ document.addEventListener('DOMContentLoaded', async () => {
             await sendPassengerLocation(position, true);
             state.passengerLocationWatch = navigator.geolocation.watchPosition(
                 current => sendPassengerLocation(current).catch(error => R.toast(error.message, true)),
-                () => R.toast('RideNow could not read your location. Check browser permissions.', true),
+                error => {
+                    const message = R.locationErrorMessage(error);
+                    if (locationHelp) locationHelp.textContent = message;
+                    R.toast(message, true);
+                },
                 {enableHighAccuracy: true, maximumAge: 5000, timeout: 15000}
             );
             renderActiveRide(state.activeRide);
+            if (locationHelp) locationHelp.textContent = 'Your live location is shared with the assigned driver for this ride.';
             R.toast('Your live location is now shared with your assigned driver.');
         } catch (error) {
+            if (locationHelp) locationHelp.textContent = error.message;
             R.toast(error.message, true);
         }
     }
@@ -651,19 +649,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         await choosePoint(next, 'pickup', next.label);
         await choosePoint(old, 'destination', old.label);
     });
-    $('#use-my-location').addEventListener('click', () => {
-        if (!navigator.geolocation) {
-            R.toast('This browser does not provide location access.', true);
-            return;
-        }
-        navigator.geolocation.getCurrentPosition(position => {
+    $('#use-my-location').addEventListener('click', async () => {
+        try {
+            const position = await getCurrentPosition();
             const point = {lat: position.coords.latitude, lon: position.coords.longitude};
             state.map.setView([point.lat, point.lon], 15);
-            choosePoint(point, state.mode, 'My current location');
-        }, () => R.toast('Allow location access in your browser to use your current position.', true), {
-            enableHighAccuracy: true,
-            timeout: 12000
-        });
+            await choosePoint(point, state.mode, 'My current location');
+            if (locationHelp) locationHelp.textContent = 'Your browser location is ready. Choose Use my location again whenever you want to move the map to your current position.';
+        } catch (error) {
+            if (locationHelp) locationHelp.textContent = error.message;
+            R.toast(error.message, true);
+        }
     });
     $('#map-home').addEventListener('click', () => state.map.setView([20, 0], 2));
     $('#refresh-trips').addEventListener('click', loadRideHistory);

@@ -50,8 +50,10 @@ service for a business. The map shows required OpenStreetMap credit. Before a pu
 host these services yourself. The [OpenStreetMap map rules](https://operations.osmfoundation.org/policies/tiles/)
 and [address search rules](https://operations.osmfoundation.org/policies/nominatim/) explain their limits.
 
-Map searches and selected places are sent to those map providers. Browser location normally needs a secure website
-(HTTPS). It works on `localhost` during development.
+Map searches and selected places are sent to those map providers. The browser asks for location only after someone
+chooses **Use my location** or **Go online**. Location needs HTTPS, except on `localhost`. If you open RideNow on a
+phone or another computer using the laptop's `http://` address, the browser blocks location and will not show a prompt.
+Use a trusted HTTPS address for other devices. RideNow cannot grant browser permission without the user's choice.
 
 No Google Maps key is currently used. Google Maps can be added later; it needs a Google Cloud project, a
 website-restricted key, and billing. See

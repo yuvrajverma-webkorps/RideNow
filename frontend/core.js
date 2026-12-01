@@ -55,6 +55,49 @@
         toast.timer = setTimeout(() => node.classList.remove('visible'), 4200);
     }
 
+    function locationPermissionHelp() {
+        if (window.isSecureContext === false) {
+            return 'Your browser will not show a location prompt on this address because it is not secure. Location works on localhost or an HTTPS website. If you opened RideNow from another computer or phone using a local IP address, use a trusted HTTPS address instead.';
+        }
+        if (!navigator.geolocation) {
+            return 'This browser does not provide location access. Try a current version of Chrome, Edge, Firefox, or Safari.';
+        }
+        return 'Choose “Use my location” or “Go online” to ask your browser for location access. Your browser only shows this prompt after you choose a location feature.';
+    }
+
+    function locationErrorMessage(error) {
+        if (window.isSecureContext === false) return locationPermissionHelp();
+        if (!navigator.geolocation) return locationPermissionHelp();
+        switch (error?.code) {
+            case 1:
+                return 'Location access was blocked. Select the site icon beside the address, set Location to Allow, and check that location services are enabled on your computer. Reload RideNow and try again.';
+            case 2:
+                return 'Your computer could not find its location. Turn on the computer’s location services, check the network connection, then try again.';
+            case 3:
+                return 'Finding your location took too long. Check that computer location services are on, then try again.';
+            default:
+                return error?.message || 'RideNow could not read your location. Check browser and computer location settings, then try again.';
+        }
+    }
+
+    function getCurrentPosition(options = {}) {
+        return new Promise((resolve, reject) => {
+            const readinessIssue = locationPermissionHelp();
+            if (window.isSecureContext === false || !navigator.geolocation) {
+                reject(new Error(readinessIssue));
+                return;
+            }
+            navigator.geolocation.getCurrentPosition(resolve, error => {
+                reject(new Error(locationErrorMessage(error)));
+            }, {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 5000,
+                ...options
+            });
+        });
+    }
+
     async function api(path, options = {}) {
         const headers = {Accept: 'application/json', ...(options.body ? {'Content-Type': 'application/json'} : {}), ...(session.token ? {Authorization: `Bearer ${session.token}`} : {}), ...(options.headers || {})};
         const response = await fetch(`${API}${path}`, {...options, headers});
@@ -240,7 +283,10 @@
         signOut,
         openAuth,
         bindShell,
-        requireRole
+        requireRole,
+        locationPermissionHelp,
+        locationErrorMessage,
+        getCurrentPosition
     };
     document.addEventListener('DOMContentLoaded', bindShell);
 })();
