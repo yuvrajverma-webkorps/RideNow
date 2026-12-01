@@ -105,7 +105,12 @@
         const type = response.headers.get('content-type') || '';
         const data = type.includes('json') ? await response.json().catch(() => null) : await response.text().catch(() => '');
         if (!response.ok) {
-            const message = typeof data === 'string' ? data : data?.message || data?.error;
+            const bodyText = typeof data === 'string' ? data.trim() : '';
+            const isHtmlError = type.includes('text/html') || /^<!doctype\s+html|^<html\b/i.test(bodyText);
+            const unavailable = [502, 503, 504].includes(response.status);
+            const message = isHtmlError || unavailable
+                ? 'RideNow could not reach the server. Please wait a moment and try again.'
+                : typeof data === 'string' ? bodyText : data?.message || data?.error;
             const error = new Error(message || `Request failed (${response.status})`);
             error.status = response.status;
             error.responseBody = data;
